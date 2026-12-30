@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <h1 class="brand">TechNest Store</h1>
+      <button type="button" id="open-cart-btn" class="cart-toggle-btn" aria-label="Open shopping cart">
+        Cart <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Curated Desk &amp; Tech Essentials</h2>
+      <p>Browse our catalog, add items to your cart, and preview checkout in one click.</p>
+    </section>
+
+    <div class="filter-bar" role="group" aria-label="Filter products by category">
+      <button type="button" class="cat-btn active" data-category="All">All</button>
+      <button type="button" class="cat-btn" data-category="Audio">Audio</button>
+      <button type="button" class="cat-btn" data-category="Accessories">Accessories</button>
+      <button type="button" class="cat-btn" data-category="Workspace">Workspace</button>
+    </div>
+
+    <div class="layout-grid">
+      <!-- Dynamic Product Catalog -->
+      <section aria-label="Product catalog">
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <!-- Shopping Cart Sidebar -->
+      <aside class="cart-panel" aria-label="Shopping cart">
+        <div class="cart-header">
+          <h3>Your Cart</h3>
+          <button type="button" id="clear-cart-btn" class="text-danger-btn">Clear</button>
+        </div>
+
+        <ul id="cart-items" class="cart-items"></ul>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Items</span>
+            <strong id="summary-count">0</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <strong id="summary-total">$0.00</strong>
+          </div>
+          <button type="button" id="checkout-btn" class="checkout-btn" disabled>
+            Checkout Preview
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Checkout Preview Modal -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Checkout Preview</h3>
+        <button type="button" id="close-modal-btn" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div id="modal-body" class="modal-body"></div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancel-modal-btn" class="secondary-btn">Continue Shopping</button>
+        <button type="button" id="confirm-order-btn" class="primary-btn">Confirm Demo Order</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
